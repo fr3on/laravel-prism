@@ -38,6 +38,12 @@
             ]
         }
     },
+    "config": {
+        "allow-plugins": {
+            "pestphp/pest-plugin": true,
+            "php-http/discovery": true
+        }
+    },
     "minimum-stability": "dev",
     "prefer-stable": true
 }
