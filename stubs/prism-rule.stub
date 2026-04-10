@@ -1,0 +1,47 @@
+<?php
+
+namespace {{ namespace }};
+
+use Fr3on\Prism\Rules\PrismRule;
+use Fr3on\Prism\Rules\RuleResult;
+use Illuminate\Database\Eloquent\Model;
+
+class {{ class }} implements PrismRule
+{
+    /**
+     * Unique machine-readable name for the rule.
+     */
+    public function name(): string
+    {
+        return '{{ name }}';
+    }
+
+    /**
+     * Audit the given model instance.
+     *
+     * @param Model $model
+     * @return RuleResult[]
+     */
+    public function check(Model $model): array
+    {
+        $severity = config('prism.rules.' . $this->name(), 'info');
+
+        if ($severity === 'ignore') {
+            return [];
+        }
+
+        $results = [];
+
+        // Your custom audit logic here
+        // Example:
+        // if ($someCondition) {
+        //     $results[] = new RuleResult($severity, 'Something is wrong', 'component', 'highlight');
+        // }
+
+        if (empty($results)) {
+            $results[] = RuleResult::ok('Rule passed');
+        }
+
+        return $results;
+    }
+}
