@@ -62,7 +62,7 @@ class MissingFillableRule implements PrismRule
             if (! in_array($name, $fillable)) {
                 $results[] = new RuleResult(
                     $severity,
-                    "column '$name' in migration but absent from \$fillable",
+                    "column '$name' in migration but not in \$fillable",
                     null,
                     "'$name'"
                 );

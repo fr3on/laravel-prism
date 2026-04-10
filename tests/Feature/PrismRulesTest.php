@@ -47,7 +47,11 @@ it('detects missing fillable fields from DB', function () {
     $model->fillable(['name']);
 
     $schema = Mockery::mock(SchemaReader::class);
-    $schema->shouldReceive('getColumns')->andReturn(['name', 'email', 'password']);
+    $schema->shouldReceive('getColumns')->andReturn([
+        ['name' => 'name'],
+        ['name' => 'email'],
+        ['name' => 'password']
+    ]);
 
     $rule = new MissingFillableRule($schema);
     $results = $rule->check($model);
