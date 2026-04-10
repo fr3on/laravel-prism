@@ -10,6 +10,12 @@
         "auditor",
         "factory"
     ],
+    "authors": [
+        {
+            "name": "Ahmed Mardi",
+            "role": "Developer"
+        }
+    ],
     "require": {
         "php": "^8.2",
         "illuminate/console": "^11.0",
