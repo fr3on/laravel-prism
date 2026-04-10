@@ -3,11 +3,12 @@
     "description": "Static Eloquent model auditor - catches $fillable, $casts, $hidden, and factory drift before tests fail silently.",
     "type": "library",
     "license": "MIT",
-    "authors": [
-        {
-            "name": "Ahmed Mardi",
-            "role": "Developer"
-        }
+    "keywords": [
+        "laravel",
+        "eloquent",
+        "model",
+        "auditor",
+        "factory"
     ],
     "require": {
         "php": "^8.2",
