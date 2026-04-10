@@ -2,11 +2,8 @@
 
 namespace Fr3on\Prism;
 
-use Illuminate\Database\Eloquent\Model;
-use ReflectionClass;
-use ReflectionException;
 use Carbon\Carbon;
-use BackedEnum;
+use Illuminate\Database\Eloquent\Model;
 use UnitEnum;
 
 class FactoryInspector
@@ -14,7 +11,6 @@ class FactoryInspector
     /**
      * Inspect the factory definition for a given model and return an array of expected types.
      *
-     * @param string $modelClass
      * @return array<string, string>
      */
     public function inspect(string $modelClass): array
@@ -51,9 +47,6 @@ class FactoryInspector
 
     /**
      * Determine a normalized type representation for a PHP value.
-     *
-     * @param mixed $value
-     * @return string
      */
     protected function determineType(mixed $value): string
     {
@@ -69,7 +62,7 @@ class FactoryInspector
         if ($value instanceof Carbon || $value instanceof \DateTime) {
             return 'datetime';
         }
-        
+
         if ($value instanceof UnitEnum) {
             return 'enum';
         }

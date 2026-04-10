@@ -21,7 +21,7 @@ class MissingFillableRule implements PrismRule
 
     public function check(Model $model): array
     {
-        $severity = config('prism.rules.' . $this->name(), 'error');
+        $severity = config('prism.rules.'.$this->name(), 'error');
         if ($severity === 'ignore') {
             return [];
         }
@@ -38,25 +38,25 @@ class MissingFillableRule implements PrismRule
 
         $fillable = $model->getFillable();
         $guarded = $model->getGuarded();
-        
+
         // These are standard unguarded columns typical in Laravel
         $ignoreColumns = ['id', 'created_at', 'updated_at', 'deleted_at'];
 
         $columns = $this->schemaReader->getColumns($model);
-        
+
         $results = [];
         foreach ($columns as $column) {
             $name = $column['name'];
-            
+
             if (in_array($name, $ignoreColumns)) {
                 continue;
             }
 
             // Exclude guarded properties
             if (in_array($name, $guarded) || in_array('*', $guarded)) {
-               if(!in_array('*', $guarded)) {
-                   continue;
-               }
+                if (! in_array('*', $guarded)) {
+                    continue;
+                }
             }
 
             if (! in_array($name, $fillable)) {

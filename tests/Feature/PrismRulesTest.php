@@ -1,19 +1,21 @@
 <?php
 
 use Fr3on\Prism\Rules\DeadCastRule;
-use Fr3on\Prism\Rules\UnguardedModelRule;
 use Fr3on\Prism\Rules\MissingFillableRule;
+use Fr3on\Prism\Rules\UnguardedModelRule;
 use Fr3on\Prism\SchemaReader;
 use Illuminate\Database\Eloquent\Model;
 
 // Fake model for testing
-class PrismTestModel extends Model {
+class PrismTestModel extends Model
+{
     protected $table = 'test_table';
+
     protected $guarded = [];
 }
 
 it('detects dead casts in Prism', function () {
-    $model = new PrismTestModel();
+    $model = new PrismTestModel;
     $model->mergeCasts(['non_existent' => 'string']);
 
     $schema = Mockery::mock(SchemaReader::class);
@@ -27,12 +29,13 @@ it('detects dead casts in Prism', function () {
 });
 
 it('detects unguarded models', function () {
-    class UnguardedModel extends Model {
+    class UnguardedModel extends Model
+    {
         protected $guarded = [];
     }
 
-    $rule = new UnguardedModelRule();
-    $results = $rule->check(new UnguardedModel());
+    $rule = new UnguardedModelRule;
+    $results = $rule->check(new UnguardedModel);
 
     expect($results)->toHaveCount(1);
     expect($results[0]->severity)->toBe('error');
@@ -40,7 +43,7 @@ it('detects unguarded models', function () {
 });
 
 it('detects missing fillable fields from DB', function () {
-    $model = new PrismTestModel();
+    $model = new PrismTestModel;
     $model->fillable(['name']);
 
     $schema = Mockery::mock(SchemaReader::class);

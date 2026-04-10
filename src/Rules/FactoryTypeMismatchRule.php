@@ -21,7 +21,7 @@ class FactoryTypeMismatchRule implements PrismRule
 
     public function check(Model $model): array
     {
-        $severity = config('prism.rules.' . $this->name(), 'error');
+        $severity = config('prism.rules.'.$this->name(), 'error');
         if ($severity === 'ignore') {
             return [];
         }
@@ -33,7 +33,7 @@ class FactoryTypeMismatchRule implements PrismRule
 
         // Eloquent handles casting internally through model
         $casts = $model->getCasts();
-        
+
         $results = [];
         $found = false;
 
@@ -73,7 +73,7 @@ class FactoryTypeMismatchRule implements PrismRule
                 );
             }
         }
-        
+
         if (! $found && ! empty($casts)) {
             $results[] = RuleResult::ok('factory keys match fillable', null, null); // Based on the proposal example
         }

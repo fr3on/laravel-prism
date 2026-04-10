@@ -15,12 +15,12 @@ class MakePrismRuleCommand extends GeneratorCommand
 
     protected function getStub()
     {
-        return __DIR__ . '/../../stubs/prism-rule.stub';
+        return __DIR__.'/../../stubs/prism-rule.stub';
     }
 
     protected function getDefaultNamespace($rootNamespace)
     {
-        return $rootNamespace . '\Rules\Prism';
+        return $rootNamespace.'\Rules\Prism';
     }
 
     protected function replaceNamespace(&$stub, $name)

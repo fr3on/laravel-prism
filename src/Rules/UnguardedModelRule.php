@@ -13,21 +13,21 @@ class UnguardedModelRule implements PrismRule
 
     public function check(Model $model): array
     {
-        $severity = config('prism.rules.' . $this->name(), 'warn');
+        $severity = config('prism.rules.'.$this->name(), 'warn');
         if ($severity === 'ignore') {
             return [];
         }
 
         $fillable = $model->getFillable();
-        
+
         if (! $model->isGuarded('*') || count($model->getGuarded()) === 0) {
             if (empty($fillable)) {
                 return [
                     new RuleResult(
                         $severity,
-                        "\$guarded = [] with no \$fillable defined — full mass-assignment exposure",
+                        '$guarded = [] with no $fillable defined — full mass-assignment exposure',
                         '$guarded = []'
-                    )
+                    ),
                 ];
             }
         }

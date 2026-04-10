@@ -48,11 +48,11 @@ return [
     */
 
     'rules' => [
-        'sensitive_fillable_not_hidden'   => 'error',
-        'cast_without_db_column'          => 'warn',
-        'db_column_not_in_fillable'       => 'error',
-        'factory_type_vs_cast_mismatch'   => 'error',
-        'unguarded_model'                 => 'warn',
+        'sensitive_fillable_not_hidden' => 'error',
+        'cast_without_db_column' => 'warn',
+        'db_column_not_in_fillable' => 'error',
+        'factory_type_vs_cast_mismatch' => 'error',
+        'unguarded_model' => 'warn',
     ],
 
     /*

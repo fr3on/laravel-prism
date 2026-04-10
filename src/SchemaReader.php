@@ -16,9 +16,6 @@ class SchemaReader
 
     /**
      * Retrieve the database columns for the model's table.
-     *
-     * @param Model $model
-     * @return array
      */
     public function getColumns(Model $model): array
     {
@@ -38,21 +35,17 @@ class SchemaReader
 
     /**
      * Check if a column exists in the model's table.
-     *
-     * @param Model $model
-     * @param string $columnName
-     * @return bool
      */
     public function hasColumn(Model $model, string $columnName): bool
     {
         $columns = $this->getColumns($model);
-        
+
         foreach ($columns as $column) {
             if ($column['name'] === $columnName) {
                 return true;
             }
         }
-        
+
         return false;
     }
 }

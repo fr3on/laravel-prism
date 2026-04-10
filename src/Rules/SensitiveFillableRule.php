@@ -16,7 +16,7 @@ class SensitiveFillableRule implements PrismRule
         $patterns = config('prism.sensitive_field_patterns', []);
         $fillable = $model->getFillable();
         $hidden = $model->getHidden();
-        $severity = config('prism.rules.' . $this->name(), 'error');
+        $severity = config('prism.rules.'.$this->name(), 'error');
 
         if ($severity === 'ignore' || empty($fillable) || empty($patterns)) {
             return [];
@@ -30,14 +30,14 @@ class SensitiveFillableRule implements PrismRule
                 if (stripos($field, $pattern) !== false) {
                     if (! in_array($field, $hidden)) {
                         $found = true;
-                        
+
                         $result = new RuleResult(
                             $severity,
                             "\$fillable contains '$field' but \$hidden does not — potential data leak",
                             '$fillable',
                             "'$field'"
                         );
-                        
+
                         $results[] = $result;
                     }
                 }

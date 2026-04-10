@@ -1,8 +1,6 @@
 <?php
 
-use Fr3on\Prism\Commands\ModelAuditCommand;
 use Fr3on\Prism\ModelDiscovery;
-use Fr3on\Prism\Tests\TestCase;
 use Illuminate\Support\Facades\Artisan;
 
 it('runs the model audit command', function () {

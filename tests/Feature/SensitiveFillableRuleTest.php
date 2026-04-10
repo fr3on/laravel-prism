@@ -11,6 +11,7 @@ class DummyUserWithPassword extends Model
 class DummyCleanUser extends Model
 {
     protected $fillable = ['password', 'email'];
+
     protected $hidden = ['password'];
 }
 
@@ -19,8 +20,8 @@ beforeEach(function () {
 });
 
 test('sensitive field in fillable but not hidden returns error', function () {
-    $rule = new SensitiveFillableRule();
-    $results = $rule->check(new DummyUserWithPassword());
+    $rule = new SensitiveFillableRule;
+    $results = $rule->check(new DummyUserWithPassword);
 
     expect($results)->toHaveCount(1)
         ->and($results[0]->severity)->toBe('error')
@@ -28,8 +29,8 @@ test('sensitive field in fillable but not hidden returns error', function () {
 });
 
 test('sensitive field in fillable and hidden returns ok', function () {
-    $rule = new SensitiveFillableRule();
-    $results = $rule->check(new DummyCleanUser());
+    $rule = new SensitiveFillableRule;
+    $results = $rule->check(new DummyCleanUser);
 
     expect($results)->toHaveCount(1)
         ->and($results[0]->severity)->toBe('ok')

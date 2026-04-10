@@ -2,9 +2,12 @@
 
 namespace Fr3on\Prism;
 
-use Illuminate\Support\ServiceProvider;
-use Fr3on\Prism\Commands\ModelAuditCommand;
 use Fr3on\Prism\Commands\MakePrismRuleCommand;
+use Fr3on\Prism\Commands\ModelAuditCommand;
+use Fr3on\Prism\Pulse\PrismPulseCard;
+use Illuminate\Support\ServiceProvider;
+use Laravel\Pulse\Pulse;
+use Livewire\Livewire;
 
 class PrismServiceProvider extends ServiceProvider
 {
@@ -13,7 +16,7 @@ class PrismServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        $this->mergeConfigFrom(__DIR__ . '/../config/prism.php', 'prism');
+        $this->mergeConfigFrom(__DIR__.'/../config/prism.php', 'prism');
     }
 
     /**
@@ -21,15 +24,15 @@ class PrismServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        $this->loadViewsFrom(__DIR__ . '/../resources/views', 'prism');
+        $this->loadViewsFrom(__DIR__.'/../resources/views', 'prism');
 
         if ($this->app->runningInConsole()) {
             $this->publishes([
-                __DIR__ . '/../config/prism.php' => config_path('prism.php'),
+                __DIR__.'/../config/prism.php' => config_path('prism.php'),
             ], 'prism-config');
 
             $this->publishes([
-                __DIR__ . '/../resources/views' => resource_path('views/vendor/prism'),
+                __DIR__.'/../resources/views' => resource_path('views/vendor/prism'),
             ], 'prism-views');
 
             $this->commands([
@@ -39,8 +42,8 @@ class PrismServiceProvider extends ServiceProvider
         }
 
         // Register the Pulse card if the environment allows it
-        if (class_exists(\Laravel\Pulse\Pulse::class)) {
-            \Livewire\Livewire::component('prism-pulse-card', \Fr3on\Prism\Pulse\PrismPulseCard::class);
+        if (class_exists(Pulse::class)) {
+            Livewire::component('prism-pulse-card', PrismPulseCard::class);
         }
     }
 }

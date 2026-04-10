@@ -16,11 +16,11 @@ class PrismPulseCard extends Card
     {
         // For demonstration, we use our discovery core
         // In a real v1.0, this would summarize previous runs stored in a stats table
-        $discovery = new ModelDiscovery();
+        $discovery = new ModelDiscovery;
         $models = $discovery->discover();
-        
+
         $totalModels = count($models);
-        
+
         // This is a placeholder for actual historical audit results
         // In a real environment, you'd pull this from a cache or database
         $healthScore = 100; // 0-100%

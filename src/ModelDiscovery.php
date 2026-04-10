@@ -47,9 +47,6 @@ class ModelDiscovery
 
     /**
      * Determine if the given class is a valid Eloquent model.
-     *
-     * @param string $class
-     * @return bool
      */
     protected function isModel(string $class): bool
     {
@@ -64,14 +61,11 @@ class ModelDiscovery
 
     /**
      * Extract the fully qualified class name from a given file using simple parsing.
-     *
-     * @param string $path
-     * @return string|null
      */
     protected function extractClassFromFile(string $path): ?string
     {
         $contents = file_get_contents($path);
-        
+
         $namespace = null;
         if (preg_match('/namespace\s+([^;]+);/', $contents, $matches)) {
             $namespace = trim($matches[1]);
@@ -83,7 +77,7 @@ class ModelDiscovery
         }
 
         if ($namespace && $class) {
-            return $namespace . '\\' . $class;
+            return $namespace.'\\'.$class;
         }
 
         return null;
