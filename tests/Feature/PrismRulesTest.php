@@ -50,7 +50,7 @@ it('detects missing fillable fields from DB', function () {
     $schema->shouldReceive('getColumns')->andReturn([
         ['name' => 'name'],
         ['name' => 'email'],
-        ['name' => 'password']
+        ['name' => 'password'],
     ]);
 
     $rule = new MissingFillableRule($schema);
